@@ -1,5 +1,3 @@
-# API
-
 Base endpoints:
 
 - `GET /health` or `GET /healthz` → `text/plain` (`ok`)
