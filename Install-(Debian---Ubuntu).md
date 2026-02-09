@@ -1,5 +1,3 @@
-# Install (Debian / Ubuntu)
-
 SepaQX is distributed via the **SAFE-CAP APT repository**.
 A standard `apt install` will NOT work until the repository and GPG key are added.
 
