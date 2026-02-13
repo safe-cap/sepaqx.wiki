@@ -71,7 +71,7 @@ sudo systemctl restart sepaqx
 ## 6) Health check
 
 ```bash
-curl http://127.0.0.1:8080/readyz
+curl http://127.0.0.1:8089/readyz
 ```
 
 Expected response:
