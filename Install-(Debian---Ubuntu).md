@@ -54,9 +54,12 @@ Configuration is read from:
 Example:
 
 ```env
-SEPAQX_BIND=127.0.0.1:8080
-SEPAQX_PUBLIC_MODE=true
-SEPAQX_REQUIRE_KEYS=false
+LISTEN_IP=127.0.0.1
+# Bind address for the server
+LISTEN_PORT=8089
+# Listen port
+REQUIRE_API_KEY=false
+# Require valid API key for every request (disables public access)
 ```
 
 After changes:
