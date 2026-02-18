@@ -1,95 +1,82 @@
-SepaQX is distributed via the **SAFE-CAP APT repository**.
-A standard `apt install` will NOT work until the repository and GPG key are added.
+# Install (Debian / Ubuntu)
 
-## 1) Install required tools
+SepaQX is distributed via SAFE-CAP APT repository.
+
+## 1) Install prerequisites
 
 ```bash
 sudo apt update
 sudo apt install -y curl gpg
 ```
 
-## 2) Add the SAFE-CAP repository
-
-### Import repository GPG key
+## 2) Add repository key and source
 
 ```bash
 curl -fsSL https://install.safe-cap.com/linux/apt/pubkey.gpg | sudo gpg --dearmor -o /usr/share/keyrings/safe-cap.gpg
 ```
 
-### Add APT source
-
 ```bash
 echo "deb [signed-by=/usr/share/keyrings/safe-cap.gpg] https://install.safe-cap.com/linux/apt stable main" | sudo tee /etc/apt/sources.list.d/safe-cap.list
 ```
 
-## 3) Install SepaQX
+## 3) Install package
 
 ```bash
 sudo apt update
-sudo apt install sepaqx
+sudo apt install -y sepaqx
 ```
 
-This will install:
-
+Installed paths:
 - binary: `/usr/bin/sepaqx`
-- config directory: `/etc/sepaqx`
-- systemd service: `sepaqx.service`
+- config dir: `/etc/sepaqx`
+- env file: `/etc/sepaqx/.env`
 
-## 4) Service management
+## 4) Configure service
 
-```bash
-sudo systemctl enable sepaqx
-sudo systemctl start sepaqx
-sudo systemctl status sepaqx
-```
-
-## 5) Configuration
-
-Configuration is read from:
-
-```text
-/etc/sepaqx/.env
-```
-
-Example:
+Create/update `/etc/sepaqx/.env`:
 
 ```env
 LISTEN_IP=127.0.0.1
-# Bind address for the server
 LISTEN_PORT=8089
-# Listen port
 REQUIRE_API_KEY=false
-# Require valid API key for every request (disables public access)
+REQUIRE_KEYS=false
+ALLOW_QUERY_API_KEY=false
 ```
 
-After changes:
+If you use API keys, place `keys.json` at:
+- `/etc/sepaqx/keys.json`
+
+## 5) Start and verify
 
 ```bash
-sudo systemctl restart sepaqx
+sudo systemctl daemon-reload
+sudo systemctl enable --now sepaqx
+sudo systemctl status sepaqx --no-pager
 ```
 
-## 6) Health check
+Health checks:
 
 ```bash
+curl http://127.0.0.1:8089/health
 curl http://127.0.0.1:8089/readyz
 ```
 
-Expected response:
+Expected text responses:
+- `/health` => `ok`
+- `/readyz` => `ready`
 
-```json
-{ "status": "ok" }
-```
+## 6) Update / uninstall
 
-## Update
+Update:
 
 ```bash
 sudo apt update
-sudo apt upgrade
+sudo apt upgrade -y sepaqx
 ```
 
-## Uninstall
+Uninstall:
 
 ```bash
 sudo systemctl stop sepaqx
-sudo apt remove sepaqx
+sudo apt remove -y sepaqx
 ```

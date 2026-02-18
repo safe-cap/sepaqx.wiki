@@ -1,29 +1,37 @@
 # SepaQX
 
-**SepaQX** is a lightweight HTTP/HTTPS service for generating **SEPA EPC QR codes**
-(SCT – SEPA Credit Transfer) as PNG images.
+SepaQX is a lightweight HTTP/HTTPS service for generating SEPA EPC QR codes (SCT) as PNG images.
 
-It is designed to be embedded into:
-
+It is designed for:
 - billing systems
-- invoice generators
-- ERP / accounting tools
-- internal services
+- invoice/PDF generators
+- ERP/accounting tools
+- internal service integrations
 
-SepaQX focuses on **correctness, determinism, and production safety** instead of UI or SDK abstractions.
+SepaQX focuses on correctness, deterministic output, and production safety.
 
-## Key features
+## What To Read First
 
-- SEPA EPC compliant QR generation
-- PNG output (suitable for invoices and PDFs)
-- Public mode or API-key based access
-- Per-key customization (branding, limits)
-- Deterministic output (same input → same QR)
-- No external dependencies or tracking
+- [[Quick-Start]]
+- [[Install-(Debian---Ubuntu)]]
+- [[API]]
+- [[Configuration]]
+- [[CLI-Usage]]
+- [[Security-&-Production-Notes]]
 
-## Project links
+## Key Capabilities
 
-- GitHub: https://github.com/safe-cap/sepaqx
-- Website: https://safe-cap.com/sepaqx/
+- EPC-compliant SEPA QR generation
+- PNG output for documents and workflows
+- Public mode or API-key mode
+- Per-key visual customization (logo/palette/gradients/styles)
+- Validation endpoint for pre-checking input
+- Health/readiness/version endpoints
 
-For installation and usage, see the pages linked in the sidebar.
+## Runtime Defaults
+
+- Listen IP: `127.0.0.1`
+- Listen port: `8089`
+- Main endpoint: `/sepa-qr`
+
+Project repository: https://github.com/safe-cap/sepaqx
