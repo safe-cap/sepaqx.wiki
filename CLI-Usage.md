@@ -1,5 +1,7 @@
 # CLI Usage
 
+For CLI installation options (any OS), see [[CLI-Install-(Any-OS)]].
+
 SepaQX supports local CLI generation via:
 
 ```bash
@@ -20,9 +22,11 @@ sepaqx generate \
 ## Main flags
 
 - `--name` (required)
+- `--scheme` (optional, default `epc_sct`; currently only `epc_sct` is supported)
 - `--iban` (required)
 - `--bic` (required)
 - `--amount` (required)
+- `--amount-format` (optional explicit amount profile: `eur_dot|eur_comma|eur_grouped_space_comma|eur_grouped_dot_comma|auto_eur_lenient`)
 - `--purpose` (optional, default `GDDS`)
 - `--remittance-reference` (optional)
 - `--remittance-text` (optional)
@@ -52,3 +56,10 @@ Notes:
 - exit `0`: all items successful
 - non-zero exit: parse/IO error or at least one failed item in batch
 - batch `json`/`png` still prints per-item results even when exit is non-zero
+- batch `json`/`png` includes top-level summary fields: `ok`, `total`, `succeeded`, `failed`
+
+## Automation and agent workflows
+
+- deterministic output for identical normalized input
+- machine-readable JSON output for both single and batch flows
+- explicit process exit behavior for reliable pipeline orchestration

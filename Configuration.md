@@ -11,6 +11,7 @@ For systemd deployments: `/etc/sepaqx/.env`.
 - `REQUIRE_KEYS` (default `false`): fail startup when keys file is missing/invalid/empty
 - `REQUIRE_API_KEY` (default `false`): disable public access and require valid API key
 - `ALLOW_QUERY_API_KEY` (default `false`): allow `api_key` in query for GET/HEAD
+- `AMOUNT_LENIENT_OCR` (default `false`): enable lenient OCR-style normalization for noisy EUR amount strings
 
 ## TLS
 
@@ -46,6 +47,8 @@ Amount:
 - max `99999999999` cents
 - accepted examples: `30.12`, `30,12`, `EUR 30.12`, `30,12 €`
 - non-EUR markers (`$`, `USD`) are rejected
+- `amount_format` (optional): `eur_dot`, `eur_comma`, `eur_grouped_space_comma`, `eur_grouped_dot_comma`, `auto_eur_lenient`
+- `auto_eur_lenient` requires `AMOUNT_LENIENT_OCR=true`
 
 ## Proxy, logging, cache, diagnostics
 

@@ -31,6 +31,7 @@ If a key is provided but invalid, server returns `401 unauthorized` (no fallback
 
 ```json
 {
+  "scheme": "epc_sct",
   "name": "Example Company",
   "iban": "DE89370400440532013000",
   "bic": "COBADEFFXXX",
@@ -49,6 +50,8 @@ Required fields:
 - `amount`
 
 Optional fields:
+- `scheme` (default `epc_sct`; currently only `epc_sct` is supported)
+- `amount_format` (optional explicit amount profile: `eur_dot`, `eur_comma`, `eur_grouped_space_comma`, `eur_grouped_dot_comma`, `auto_eur_lenient`)
 - `purpose` (default `GDDS`, uppercased, max 4 chars)
 - `remittance_reference` (max 25 chars)
 - `remittance_text` (max 140 chars)
@@ -63,6 +66,9 @@ Amount rules:
 - max `99999999999` cents
 - accepted examples: `10`, `10.5`, `10.50`, `10,50`, `EUR 10.50`, `10,50 €`
 - non-EUR markers (`$`, `USD`) are rejected
+- `amount_format` can enforce strict parsing profile (`eur_dot`, `eur_comma`, grouped variants)
+- `auto_eur_lenient` requires `AMOUNT_LENIENT_OCR=true`
+- with `AMOUNT_LENIENT_OCR=true`, additional OCR-like EUR forms are normalized (e.g. `EUR 1 234,50`, `1.234,50 €`)
 
 Success:
 - `200 OK`
@@ -100,8 +106,11 @@ JSON error shape:
 Same behavior as `POST /sepa-qr`, but values come from query parameters.
 
 Query fields:
-- `name`, `iban`, `bic`, `amount`, `purpose`
+- `scheme`, `name`, `iban`, `bic`, `amount`, `amount_format`, `purpose`
 - `remittance_reference`, `remittance_text`, `information`
+
+Validation note:
+- duplicate query parameters are rejected (e.g. two `amount` values -> `400 invalid_input`)
 
 Example:
 
@@ -114,7 +123,11 @@ curl -o qr.png "http://127.0.0.1:8089/sepa-qr?name=Example%20Company&iban=DE8937
 ## HEAD /sepa-qr
 
 - returns headers only (no body)
+- bare `HEAD /sepa-qr` without query is intended as a lightweight liveness-style check
 - bare `HEAD /sepa-qr` without query is allowed only when public mode is allowed
+- if `REQUIRE_API_KEY=true`, bare `HEAD /sepa-qr` returns `401`
+
+For strict health checks independent of API key mode, use `/health` or `/readyz`.
 
 `OPTIONS /sepa-qr` returns `204 No Content` with `Allow` header.
 

@@ -13,11 +13,15 @@ SepaQX focuses on correctness, deterministic output, and production safety.
 ## What To Read First
 
 - [[Quick-Start]]
-- [[Install-(Debian---Ubuntu)]]
+- [[Install-(Debian---Ubuntu)]] (server mode on Debian/Ubuntu)
+- [[CLI-Install-(Any-OS)]] (CLI-only on any OS)
+- [[Deployment-Runbook-(Internal-LAN)]] (ops-focused internal deployment)
 - [[API]]
 - [[Configuration]]
 - [[CLI-Usage]]
 - [[Security-&-Production-Notes]]
+- [[AI-Automation-Contract]]
+- [[OCR-Amount-Input-Guidelines]]
 
 ## Key Capabilities
 
@@ -35,3 +39,4 @@ SepaQX focuses on correctness, deterministic output, and production safety.
 - Main endpoint: `/sepa-qr`
 
 Project repository: https://github.com/safe-cap/sepaqx
+- [[Wiki-Editing-Workflow]]

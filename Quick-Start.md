@@ -1,13 +1,13 @@
 # Quick Start
 
-This page gives a minimal working setup.
+Choose one path:
+- Server mode (Debian/Ubuntu + systemd): [[Install-(Debian---Ubuntu)]]
+- CLI-only mode (any OS with Go): [[CLI-Install-(Any-OS)]]
+- Internal LAN runbook (ops-focused): [[Deployment-Runbook-(Internal-LAN)]]
 
-## 1) Install and start
+## Server quick path
 
-Use the install guide:
-- [[Install-(Debian---Ubuntu)]]
-
-## 2) Configure `.env`
+### 1) Configure `.env`
 
 Example (`/etc/sepaqx/.env`):
 
@@ -25,7 +25,7 @@ Restart service:
 sudo systemctl restart sepaqx
 ```
 
-## 3) Check service
+### 2) Check service
 
 ```bash
 curl -i http://127.0.0.1:8089/health
@@ -38,7 +38,7 @@ Expected bodies:
 - `/readyz`: `ready`
 - `/version`: JSON object
 
-## 4) Generate first QR (POST)
+### 3) Generate first QR (POST)
 
 ```bash
 curl -X POST "http://127.0.0.1:8089/sepa-qr" \
@@ -54,7 +54,7 @@ curl -X POST "http://127.0.0.1:8089/sepa-qr" \
   --output sepa-qr.png
 ```
 
-## 5) Validate input without generating PNG
+### 4) Validate input without generating PNG
 
 ```bash
 curl -X POST "http://127.0.0.1:8089/sepa-qr/validate" \
@@ -67,4 +67,4 @@ curl -X POST "http://127.0.0.1:8089/sepa-qr/validate" \
   }'
 ```
 
-See full endpoint details at [[API]].
+For full endpoint details, see [[API]].

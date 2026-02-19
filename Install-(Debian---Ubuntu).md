@@ -1,6 +1,8 @@
 # Install (Debian / Ubuntu)
 
-SepaQX is distributed via SAFE-CAP APT repository.
+This page covers **server mode** installation via APT and systemd.
+
+If you only need CLI (`sepaqx generate`) on any OS, use [[CLI-Install-(Any-OS)]].
 
 ## 1) Install prerequisites
 
