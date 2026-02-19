@@ -7,6 +7,7 @@ For systemd deployments: `/etc/sepaqx/.env`.
 
 - `LISTEN_IP` (default `127.0.0.1`)
 - `LISTEN_PORT` (default `8089`)
+- `QR_SIZE` (default `512`): global QR image size in pixels (`512..2048`)
 - `KEYS_FILE` (default `./keys.json`)
 - `REQUIRE_KEYS` (default `false`): require valid keys for ready state (invalid/missing keys -> `/readyz` returns `503`)
 - `REQUIRE_API_KEY` (default `false`): disable public access and require valid API key
@@ -47,8 +48,25 @@ Amount:
 - max `99999999999` cents
 - accepted examples: `30.12`, `30,12`, `EUR 30.12`, `30,12 €`
 - non-EUR markers (`$`, `USD`) are rejected
-- `amount_format` (optional): `eur_dot`, `eur_comma`, `eur_grouped_space_comma`, `eur_grouped_dot_comma`, `auto_eur_lenient`
+- `amount_format` (optional) controls expected amount style:
+  - `eur_dot` => `1234.56`
+  - `eur_comma` => `1234,56`
+  - `eur_grouped_space_comma` => `1 234,56`
+  - `eur_grouped_dot_comma` => `1.234,56`
+  - `auto_eur_lenient` => OCR/noisy EUR normalization mode
 - `auto_eur_lenient` requires `AMOUNT_LENIENT_OCR=true`
+
+Purpose:
+- 4-letter ISO 20022/EPC-style code, uppercased, default `GDDS`
+- common examples: `GDDS` (goods), `SALA` (salary), `PENS` (pension), `TAXS` (taxes), `SUPP` (supplier)
+- SepaQX enforces format/length, while business meaning is selected by your domain/bank rules
+
+Scheme:
+- current support is `epc_sct` only
+- keep `scheme` in requests for forward compatibility with future non-SEPA profiles
+
+Rendering:
+- per-key `qr_size` in `keys.json` (optional) overrides global `QR_SIZE` for that key (`512..2048`)
 
 
 ## Readiness behavior

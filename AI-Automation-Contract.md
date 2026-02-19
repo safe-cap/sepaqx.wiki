@@ -60,5 +60,5 @@ See also: [[OCR-Amount-Input-Guidelines]]
 | `POST /sepa-qr/validate` JSON shape (`ok/error_code/details/field/request_id`) | Stable |
 | CLI `generate --format json` fields (`ok/payload/amount_cents`) | Stable |
 | CLI batch summary fields (`ok/total/succeeded/failed/items`) | Stable |
-| Test runner exit code mapping (`matrix=1`, `cli-e2e=2`, `load=4`, `all=bitmask`) | Stable |
+| Test runner exit code mapping (`matrix=1`, `cli-e2e=2`, `load=4`, `compatibility=8`, `all=bitmask`) | Stable |
 | New fields/options | Additive |

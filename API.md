@@ -49,13 +49,27 @@ Required fields:
 - `bic`
 - `amount`
 
-Optional fields:
-- `scheme` (default `epc_sct`; currently only `epc_sct` is supported)
-- `amount_format` (optional explicit amount profile: `eur_dot`, `eur_comma`, `eur_grouped_space_comma`, `eur_grouped_dot_comma`, `auto_eur_lenient`)
-- `purpose` (default `GDDS`, uppercased, max 4 chars)
-- `remittance_reference` (max 25 chars)
-- `remittance_text` (max 140 chars)
-- `information` (max 70 chars)
+Optional fields (explained):
+- `scheme`: payment scheme identifier. Default is `epc_sct`. Current server support: only `epc_sct`.
+  Keep this field in clients for forward compatibility (future profiles may be added under other scheme names without breaking existing `epc_sct` requests).
+- `amount_format`: explicit amount parsing profile for integrations that must control decimal/group separators.
+  Supported values:
+  - `eur_dot` => `1234.56`
+  - `eur_comma` => `1234,56`
+  - `eur_grouped_space_comma` => `1 234,56`
+  - `eur_grouped_dot_comma` => `1.234,56`
+  - `auto_eur_lenient` => OCR/noisy EUR cleanup mode (requires `AMOUNT_LENIENT_OCR=true`)
+- `purpose`: 4-letter purpose code, uppercased, max 4 chars, default `GDDS`.
+  SepaQX validates format/length; semantic ownership of the chosen code is at business/bank-policy level.
+  Common ISO 20022/EPC-style examples:
+  - `GDDS` => goods-related payment
+  - `SALA` => salary
+  - `PENS` => pension
+  - `TAXS` => taxes
+  - `SUPP` => supplier payment
+- `remittance_reference`: structured reference, max 25 chars.
+- `remittance_text`: unstructured text, max 140 chars.
+- `information`: optional note, max 70 chars.
 
 Rules:
 - `remittance_reference` and `remittance_text` are mutually exclusive
@@ -78,6 +92,7 @@ Success:
 Notes:
 - public mode output: 512px, black on transparent, no logo
 - key mode: per-key style may apply (palette/gradient/logo/module style)
+- PNG size uses global `QR_SIZE` and can be overridden per key by `qr_size` in `keys.json`
 
 ### Errors
 
