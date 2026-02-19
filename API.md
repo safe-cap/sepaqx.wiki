@@ -3,7 +3,7 @@
 Base endpoints:
 
 - `GET /health` or `GET /healthz` => `text/plain` (`ok`)
-- `GET /readyz` => `text/plain` (`ready`)
+- `GET /readyz` => readiness probe (`200 ready` or `503 not ready` with reason)
 - `GET /version` => `application/json`
 - `POST|GET|HEAD /sepa-qr` => `image/png` (QR as PNG) or JSON error
 - `POST /sepa-qr/validate` => `application/json` (validation only)
@@ -127,7 +127,7 @@ curl -o qr.png "http://127.0.0.1:8089/sepa-qr?name=Example%20Company&iban=DE8937
 - bare `HEAD /sepa-qr` without query is allowed only when public mode is allowed
 - if `REQUIRE_API_KEY=true`, bare `HEAD /sepa-qr` returns `401`
 
-For strict health checks independent of API key mode, use `/health` or `/readyz`.
+For strict health checks: use `/health` for liveness and `/readyz` for readiness. `/readyz` returns `503` when strict prerequisites are not satisfied.
 
 `OPTIONS /sepa-qr` returns `204 No Content` with `Allow` header.
 
@@ -161,6 +161,15 @@ Failure:
 ```
 
 ---
+
+
+## Readiness details
+
+- `/health` and `/healthz` report liveness only.
+- `/readyz` reports service readiness:
+  - `200` + `ready` when ready
+  - `503` + reason when not ready
+- If `Accept: application/json` is set on `/readyz`, not-ready response is JSON (`ok=false`, `status`, `reason`, `request_id`).
 
 ## Error codes
 

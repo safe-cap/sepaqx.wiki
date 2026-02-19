@@ -65,7 +65,7 @@ curl http://127.0.0.1:8089/readyz
 
 Expected text responses:
 - `/health` => `ok`
-- `/readyz` => `ready`
+- `/readyz` => `ready` when service is ready; otherwise `503 not ready` with reason
 
 ## 6) Update / uninstall
 

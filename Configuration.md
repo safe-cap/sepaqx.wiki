@@ -8,7 +8,7 @@ For systemd deployments: `/etc/sepaqx/.env`.
 - `LISTEN_IP` (default `127.0.0.1`)
 - `LISTEN_PORT` (default `8089`)
 - `KEYS_FILE` (default `./keys.json`)
-- `REQUIRE_KEYS` (default `false`): fail startup when keys file is missing/invalid/empty
+- `REQUIRE_KEYS` (default `false`): require valid keys for ready state (invalid/missing keys -> `/readyz` returns `503`)
 - `REQUIRE_API_KEY` (default `false`): disable public access and require valid API key
 - `ALLOW_QUERY_API_KEY` (default `false`): allow `api_key` in query for GET/HEAD
 - `AMOUNT_LENIENT_OCR` (default `false`): enable lenient OCR-style normalization for noisy EUR amount strings
@@ -49,6 +49,15 @@ Amount:
 - non-EUR markers (`$`, `USD`) are rejected
 - `amount_format` (optional): `eur_dot`, `eur_comma`, `eur_grouped_space_comma`, `eur_grouped_dot_comma`, `auto_eur_lenient`
 - `auto_eur_lenient` requires `AMOUNT_LENIENT_OCR=true`
+
+
+## Readiness behavior
+
+- `/health` and `/healthz`: process liveness (`200 ok`)
+- `/readyz`: service readiness
+  - `200 ready` when runtime prerequisites are satisfied
+  - `503 not ready` with reason when strict prerequisites are not met
+- With `Accept: application/json`, `/readyz` returns JSON in not-ready mode (includes reason + request id).
 
 ## Proxy, logging, cache, diagnostics
 

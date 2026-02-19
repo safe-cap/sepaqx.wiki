@@ -39,4 +39,3 @@ SepaQX focuses on correctness, deterministic output, and production safety.
 - Main endpoint: `/sepa-qr`
 
 Project repository: https://github.com/safe-cap/sepaqx
-- [[Wiki-Editing-Workflow]]

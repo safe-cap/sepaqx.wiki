@@ -35,7 +35,7 @@ curl -i http://127.0.0.1:8089/version
 
 Expected bodies:
 - `/health` and `/healthz`: `ok`
-- `/readyz`: `ready`
+- `/readyz`: `ready` when service is ready; otherwise `503 not ready` with reason
 - `/version`: JSON object
 
 ### 3) Generate first QR (POST)
